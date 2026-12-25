@@ -1,0 +1,46 @@
+$schema: https://tabledoc.queria.io/schemas/dataset/v1.json
+name: companies_house
+title:
+  ja: 英国の会社登記（Companies House）
+  en: UK company register (Companies House)
+description:
+  ja: |-
+    英国の登記所（Companies House）に登記されている会社の全件です。会社番号・名前・種類・状態・設立日・住所・業種・旧名を収録しています。毎週取り直します。
+
+    解散した会社と、決算書の中身は含みません。
+
+    出典：Companies House の Free Company Data Product（https://download.companieshouse.gov.uk/en_output.html）を加工して作成。Companies House が内容を保証・承認するものではありません
+  en: |-
+    All companies on the register of Companies House in the United Kingdom, with company number, name, type, status, incorporation date, address, industries and previous names. The data is retrieved again every week.
+
+    Dissolved companies and the contents of accounts are not included.
+
+    Source: Created by processing the Free Company Data Product of Companies House (https://download.companieshouse.gov.uk/en_output.html). Companies House does not guarantee or endorse this dataset
+topics:
+  - 会社登記
+  - 企業マスタ
+  - 英国
+  - 業種
+  - 旧社名
+synonyms: [Companies House, 英国, イギリス, UK, 会社番号, company number, PLC, 企業一覧]
+language: en
+licenses:
+  - id: companies-house-data
+    title: Using Companies House data
+    url: https://www.gov.uk/guidance/companies-house-data-products#using-companies-house-data
+sources:
+  - id: company-data
+    title: Free Company Data Product
+    url: https://download.companieshouse.gov.uk/en_output.html
+contributors:
+  - id: companies-house
+    title: Companies House
+    url: https://www.gov.uk/government/organisations/companies-house
+    roles:
+      - rightsHolder
+update_frequency: weekly
+schemas:
+  - name: register
+    title:
+      ja: 登記
+      en: Register

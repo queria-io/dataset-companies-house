@@ -1,0 +1,49 @@
+$schema: https://tabledoc.queria.io/schemas/table/v1.json
+title:
+  ja: 会社の業種
+  en: Company industries
+description:
+  ja: |-
+    会社が届け出た業種（英国標準産業分類 SIC）です。1 行が 1 社の 1 業種です。
+
+    - 1 社につき 4 つまでです
+    - 5 桁は SIC 2007 のコードです。4 桁の古いコードのままの会社もあります
+  en: |-
+    Industries reported by each company under the UK Standard Industrial Classification (SIC). One row is one industry of one company.
+
+    - Up to four industries per company
+    - Five-digit codes are SIC 2007. Some companies still have older four-digit codes
+primary_key: [company_number, industry_order]
+sources: [company-data]
+columns:
+  - name: company_number
+    title:
+      ja: 会社番号
+      en: Company number
+    description:
+      ja: "8 文字。先頭の 0 や SC（スコットランド）・NI（北アイルランド）を含む"
+      en: "8 characters, including leading zeros and prefixes such as SC (Scotland) and NI (Northern Ireland)"
+  - name: industry_order
+    title:
+      ja: 順番
+      en: Order
+    description:
+      ja: "届け出の順。1〜4"
+      en: "Order as reported, from 1 to 4"
+  - name: industry_code
+    title:
+      ja: 業種コード
+      en: Industry code
+    dimension: categorical
+  - name: industry_name
+    title:
+      ja: 業種
+      en: Industry
+    dimension: categorical
+  - name: source_sha256
+    title:
+      ja: 元のファイルの SHA-256
+      en: SHA-256 of the source file
+    description:
+      ja: "source_files の sha256 と結び付く"
+      en: "Matches sha256 in source_files"

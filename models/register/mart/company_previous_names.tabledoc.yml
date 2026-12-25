@@ -1,0 +1,41 @@
+$schema: https://tabledoc.queria.io/schemas/table/v1.json
+title:
+  ja: 会社の旧名
+  en: Previous company names
+description:
+  ja: |-
+    登記中の会社の、変わる前の名前です。1 行が 1 社の 1 つの旧名です。
+
+    - 元のファイルに合わせて、1 社につき 10 件までです
+  en: |-
+    Former names of companies on the register. One row is one former name of one company.
+
+    - As in the source file, up to ten names per company are included
+primary_key: [company_number, changed_date, previous_name]
+sources: [company-data]
+columns:
+  - name: company_number
+    title:
+      ja: 会社番号
+      en: Company number
+    description:
+      ja: "8 文字。先頭の 0 や SC（スコットランド）・NI（北アイルランド）を含む"
+      en: "8 characters, including leading zeros and prefixes such as SC (Scotland) and NI (Northern Ireland)"
+  - name: previous_name
+    title:
+      ja: 旧名
+      en: Previous name
+  - name: changed_date
+    title:
+      ja: 名前が変わった日
+      en: Date of name change
+    description:
+      ja: "この名前をやめた日"
+      en: "Date the company stopped using this name"
+  - name: source_sha256
+    title:
+      ja: 元のファイルの SHA-256
+      en: SHA-256 of the source file
+    description:
+      ja: "source_files の sha256 と結び付く"
+      en: "Matches sha256 in source_files"
