@@ -28,6 +28,9 @@ licenses:
   - id: companies-house-data
     title: Using Companies House data
     url: https://www.gov.uk/guidance/companies-house-data-products#using-companies-house-data
+    commercial_use: true
+    share_alike: false
+    attribution_required: false
 sources:
   - id: company-data
     title: Free Company Data Product
