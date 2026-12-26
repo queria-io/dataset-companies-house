@@ -1,4 +1,4 @@
-{# 会社の登記内容の型付け。気付（個人名が多い）は載せない #}
+{# 会社の登記内容の型付け。気付（個人名が多い）は載せない。決算日の 9998 年は、日付が無いことを表す #}
 
 select
     "CompanyNumber" as company_number,
@@ -16,7 +16,7 @@ select
     "Accounts.AccountCategory" as accounts_type,
     cast("Accounts.AccountRefMonth" as integer) as fiscal_year_end_month,
     cast("Accounts.AccountRefDay" as integer) as fiscal_year_end_day,
-    {{ uk_date('"Accounts.LastMadeUpDate"') }} as last_accounts_date,
+    case when "Accounts.LastMadeUpDate" not like '%/9998' then {{ uk_date('"Accounts.LastMadeUpDate"') }} end as last_accounts_date,
     {{ uk_date('"Accounts.NextDueDate"') }} as next_accounts_due_date,
     {{ uk_date('"ConfStmtLastMadeUpDate"') }} as last_confirmation_statement_date,
     {{ uk_date('"ConfStmtNextDueDate"') }} as next_confirmation_statement_due_date,

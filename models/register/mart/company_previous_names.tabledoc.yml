@@ -7,10 +7,12 @@ description:
     登記中の会社の、変わる前の名前です。1 行が 1 社の 1 つの旧名です。
 
     - 元のファイルに合わせて、1 社につき 10 件までです
+    - 元のファイルにあるのは、直近 20 年の間に変わった名前だけです。それより前の旧名は、companies の source_url のページで確認できます
   en: |-
     Former names of companies on the register. One row is one former name of one company.
 
     - As in the source file, up to ten names per company are included
+    - The source file has only names changed within the last 20 years. Earlier names are on the page in source_url of companies
 primary_key: [company_number, changed_date, previous_name]
 sources: [company-data]
 columns:
