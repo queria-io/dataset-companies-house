@@ -84,7 +84,6 @@ def public_limited_companies(data: Path) -> list[str]:
 
 def fetch_exemptions(number: str, key: str) -> dict:
     """1 社の免除の記録。記録の無い会社は 404 が返るので、body を None にする。"""
-    time.sleep(REQUEST_INTERVAL)
     body = fetch(
         f"{API}/company/{number}/exemptions",
         headers={"Authorization": "Basic " + base64.b64encode(f"{key}:".encode()).decode()},
@@ -105,7 +104,9 @@ def fetch_all_exemptions(data: Path) -> None:
     lines = data / "exemptions.jsonl"
     with lines.open("w") as target:
         for number in public_limited_companies(data):
+            started = time.monotonic()
             target.write(json.dumps(fetch_exemptions(number, key)) + "\n")
+            time.sleep(max(0, REQUEST_INTERVAL - (time.monotonic() - started)))
     columns = "{company_number: 'VARCHAR', body: 'VARCHAR', retrieved_at: 'TIMESTAMPTZ'}"
     rows = to_parquet(
         f"read_json('{lines}', format = 'newline_delimited', columns = {columns})", data / "exemptions.parquet"

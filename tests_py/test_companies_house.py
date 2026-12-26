@@ -21,7 +21,6 @@ def test_joined_lines_restores_a_broken_line():
 
 @pytest.mark.parametrize("response, body", [(b'{"exemptions": {}}', '{"exemptions": {}}'), (None, None)])
 def test_fetch_exemptions_keeps_the_response_as_is(monkeypatch, response, body):
-    monkeypatch.setattr(companies_house, "REQUEST_INTERVAL", 0)
     monkeypatch.setattr(companies_house, "fetch", lambda url, **options: response)
     record = fetch_exemptions("00102498", "key")
     assert (record["company_number"], record["body"]) == ("00102498", body)

@@ -15,7 +15,7 @@ description:
     - Companies whose shares trade on a UK regulated market have the type `psc-exempt-as-trading-on-uk-regulated-market` and no end date
     - This is not a list of listed companies. Some listed companies have no exemption on record, or only an ended one
     - AIM is not a regulated market, so most AIM companies have no active exemption
-primary_key: [company_number, exemption_type, exempt_from]
+primary_key: [company_number, exemption_type, period_order]
 sources: [public-data-api]
 columns:
   - name: company_number
@@ -33,10 +33,20 @@ columns:
       ja: "免除の理由。値の意味はテーブルのガイドにある"
       en: "Reason for the exemption. The table guide explains the values"
     dimension: categorical
+  - name: period_order
+    title:
+      ja: 期間の順番
+      en: Period order
+    description:
+      ja: "API が返した順。1 から始まる"
+      en: "Order in the API response, starting at 1"
   - name: exempt_from
     title:
       ja: 免除の開始日
       en: Exempt from
+    description:
+      ja: "NULL は開始の日付が無いことを示す"
+      en: "NULL means no start date is on record"
   - name: exempt_to
     title:
       ja: 免除の終了日
