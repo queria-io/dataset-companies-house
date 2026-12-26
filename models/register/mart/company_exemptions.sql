@@ -2,4 +2,4 @@
 
 select *
 from {{ ref('stg_exemptions') }}
-order by company_number, exemption_type, exempt_from
+order by company_number, exemption_type, period_order

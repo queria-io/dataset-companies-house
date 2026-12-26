@@ -18,6 +18,6 @@ jobs:
       - run: uv run python -c "import main; main.fetch()"
         env:
           COMPANIES_HOUSE_API_KEY: ${{ secrets.COMPANIES_HOUSE_API_KEY }}
-          # 全社の照会は約 50 分かかるので、PR では会社番号の順に先頭だけを照会する
+          # 全社の照会は約 40 分かかるので、PR では会社番号の順に先頭だけを照会する
           COMPANIES_HOUSE_PLC_LIMIT: "200"
       - run: uv run dbt build --profiles-dir ci
