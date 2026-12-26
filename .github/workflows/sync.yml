@@ -1,0 +1,25 @@
+name: Apply
+
+on:
+  push:
+    branches: [main]
+  # 毎週月曜の 20 時 17 分 (JST)。登記所は全件ファイルを毎日、午前 (英国時間) に作り直す
+  schedule:
+    - cron: "17 11 * * 1"
+  workflow_dispatch:
+
+concurrency:
+  group: sync
+  cancel-in-progress: false
+
+jobs:
+  sync:
+    # Queria への書き込みは GitHub Actions の OIDC で 1 時間のトークンを取って行う
+    permissions:
+      contents: read
+      id-token: write
+    uses: queria-io/dataset-shared/.github/workflows/sync.yml@main
+    with:
+      dataset_name: companies_house
+    secrets:
+      DISCORD_WEBHOOK_URL: ${{ secrets.DISCORD_WEBHOOK_URL }}

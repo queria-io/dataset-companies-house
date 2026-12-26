@@ -1,0 +1,165 @@
+$schema: https://tabledoc.queria.io/schemas/table/v1.json
+title:
+  ja: 会社
+  en: Companies
+description:
+  ja: |-
+    英国の登記所に登記されている会社・組合などです。1 行が 1 社です。
+
+    - 解散して登記が閉じた会社は含みません
+    - 株式を公開できる会社（PLC）は company_type = 'Public Limited Company' で絞れます。PLC の多くは上場していないので、上場会社の一覧にはなりません
+    - 社会福祉団体や海外の会社の英国の拠点など、株式会社でない登記も含みます
+  en: |-
+    Companies, partnerships and other bodies on the register of Companies House in the United Kingdom. One row is one company.
+
+    - Companies that were dissolved and removed from the register are not included
+    - Filter with company_type = 'Public Limited Company' for companies that may offer shares to the public (PLCs). Most PLCs are not listed, so this is not a list of listed companies
+    - Registrations other than companies limited by shares, such as charities and UK establishments of overseas companies, are also included
+primary_key: [company_number]
+sources: [company-data]
+columns:
+  - name: company_number
+    title:
+      ja: 会社番号
+      en: Company number
+    description:
+      ja: "8 文字。先頭の 0 や SC（スコットランド）・NI（北アイルランド）を含む"
+      en: "8 characters, including leading zeros and prefixes such as SC (Scotland) and NI (Northern Ireland)"
+  - name: name
+    title:
+      ja: 会社名
+      en: Company name
+    description:
+      ja: "登記されている名前。大文字で書かれている"
+      en: "Registered name, in capital letters"
+  - name: company_type
+    title:
+      ja: 会社の種類
+      en: Company type
+    description:
+      ja: "Private Limited Company（非公開の有限責任会社）、Public Limited Company（PLC）、Limited Liability Partnership など"
+      en: "Private Limited Company, Public Limited Company, Limited Liability Partnership, etc."
+    dimension: categorical
+  - name: company_status
+    title:
+      ja: 会社の状態
+      en: Company status
+    description:
+      ja: "Active、Active - Proposal to Strike off（登記の抹消の予定）、Liquidation（清算中）など"
+      en: "Active, Active - Proposal to Strike off, Liquidation, etc."
+    dimension: categorical
+  - name: country_of_origin
+    title:
+      ja: 設立の国
+      en: Country of origin
+    description:
+      ja: "元の表記のまま。United Kingdom が大半で、海外の会社はその国の名前"
+      en: "As written in the source. Mostly United Kingdom; overseas entities have the name of their country"
+    dimension: categorical
+  - name: incorporation_date
+    title:
+      ja: 設立日
+      en: Incorporation date
+    dimension: time
+  - name: address_po_box
+    title:
+      ja: 住所の私書箱
+      en: Address PO box
+  - name: address
+    title:
+      ja: 住所
+      en: Address
+    description:
+      ja: "登記上の事務所の、番地・通り・地区まで。気付の名前は載せていない"
+      en: "Street and district of the registered office. Care-of names are not included"
+  - name: address_city
+    title:
+      ja: 住所の町
+      en: Address post town
+  - name: address_county
+    title:
+      ja: 住所の州
+      en: Address county
+  - name: address_country
+    title:
+      ja: 住所の国
+      en: Address country
+    description:
+      ja: "ENGLAND・SCOTLAND・UNITED KINGDOM など、届け出のままの表記。空の会社もある"
+      en: "As reported, such as ENGLAND, SCOTLAND or UNITED KINGDOM. Empty for some companies"
+    dimension: categorical
+  - name: address_postal_code
+    title:
+      ja: 住所の郵便番号
+      en: Address postal code
+  - name: accounts_type
+    title:
+      ja: 決算書の種類
+      en: Accounts type
+    description:
+      ja: "最後に提出した決算書。GROUP（連結）、FULL、SMALL、MICRO ENTITY、DORMANT（休眠）、NO ACCOUNTS FILED（提出なし）など"
+      en: "Type of the last accounts filed: GROUP, FULL, SMALL, MICRO ENTITY, DORMANT, NO ACCOUNTS FILED, etc."
+    dimension: categorical
+  - name: fiscal_year_end_month
+    title:
+      ja: 決算月
+      en: Fiscal year end month
+  - name: fiscal_year_end_day
+    title:
+      ja: 決算日の日
+      en: Fiscal year end day
+  - name: last_accounts_date
+    title:
+      ja: 最後の決算書の決算日
+      en: Date of the last accounts
+    description:
+      ja: "最後に提出した決算書の期末の日"
+      en: "End of the period of the last accounts filed"
+  - name: next_accounts_due_date
+    title:
+      ja: 次の決算書の期限
+      en: Next accounts due date
+  - name: last_confirmation_statement_date
+    title:
+      ja: 最後の年次確認の基準日
+      en: Last confirmation statement date
+    description:
+      ja: "登記の内容を年 1 回確かめる届け出（confirmation statement）の基準日"
+      en: "Date of the last annual confirmation statement"
+  - name: next_confirmation_statement_due_date
+    title:
+      ja: 次の年次確認の期限
+      en: Next confirmation due date
+  - name: charge_count
+    title:
+      ja: 担保の数
+      en: Number of charges
+    description:
+      ja: "登記されている担保権の数"
+      en: "Number of registered charges (mortgages)"
+  - name: outstanding_charge_count
+    title:
+      ja: 残っている担保の数
+      en: Outstanding charges
+  - name: part_satisfied_charge_count
+    title:
+      ja: 一部弁済の担保の数
+      en: Partly satisfied charges
+  - name: satisfied_charge_count
+    title:
+      ja: 弁済済みの担保の数
+      en: Satisfied charges
+  - name: source_url
+    title:
+      ja: 出典の URL
+      en: Source URL
+    description:
+      ja: "登記所の会社のページ"
+      en: "Page of the company at Companies House"
+  - name: source_sha256
+    title:
+      ja: 元のファイルの SHA-256
+      en: SHA-256 of the source file
+    description:
+      ja: "source_files の sha256 と結び付く"
+      en: "Matches sha256 in source_files"
