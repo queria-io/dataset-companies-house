@@ -1,0 +1,57 @@
+$schema: https://tabledoc.queria.io/schemas/table/v1.json
+title:
+  ja: 株式が市場で取引される PLC の免除
+  en: Exemptions of publicly traded PLCs
+description:
+  ja: |-
+    株式が市場で取引されていることなどを理由に、支配者（PSC）の届け出を免除された PLC の記録です。1 行が 1 社の 1 種類の 1 期間です。
+
+    - 英国の規制市場で株式が取引されている会社は、種類が `psc-exempt-as-trading-on-uk-regulated-market` で、終了日が NULL の行です
+    - 上場企業の一覧ではありません。上場していても記録の無い会社や、記録が終了したままの会社があります
+    - 規制市場ではない AIM の会社の多くは、有効な免除がありません
+  en: |-
+    Records of PLCs exempt from reporting persons with significant control (PSC), for example because their shares are traded on a market. One row is one period of one exemption type of one company.
+
+    - Companies whose shares trade on a UK regulated market have the type `psc-exempt-as-trading-on-uk-regulated-market` and no end date
+    - This is not a list of listed companies. Some listed companies have no exemption on record, or only an ended one
+    - AIM is not a regulated market, so most AIM companies have no active exemption
+primary_key: [company_number, exemption_type, exempt_from]
+sources: [public-data-api]
+columns:
+  - name: company_number
+    title:
+      ja: 会社番号
+      en: Company number
+    description:
+      ja: "8 文字。companies の company_number と結び付く"
+      en: "8 characters. Matches company_number in companies"
+  - name: exemption_type
+    title:
+      ja: 免除の種類
+      en: Exemption type
+    description:
+      ja: "免除の理由。値の意味はテーブルのガイドにある"
+      en: "Reason for the exemption. The table guide explains the values"
+    dimension: categorical
+  - name: exempt_from
+    title:
+      ja: 免除の開始日
+      en: Exempt from
+  - name: exempt_to
+    title:
+      ja: 免除の終了日
+      en: Exempt to
+    description:
+      ja: "NULL は終了の記録が無いことを示す"
+      en: "NULL means no end is on record"
+  - name: retrieved_at
+    title:
+      ja: 取得日時
+      en: Retrieved at
+  - name: source_url
+    title:
+      ja: 出典の URL
+      en: Source URL
+    description:
+      ja: "Companies House の会社のページ（支配者の欄）"
+      en: "Company page of Companies House (persons with significant control)"
