@@ -47,3 +47,7 @@ WHERE e.exemption_type = 'psc-exempt-as-trading-on-uk-regulated-market'
 ## 出典と利用条件
 
 [Companies House](https://www.gov.uk/government/organisations/companies-house) の [Free Company Data Product](https://download.companieshouse.gov.uk/en_output.html) と [Public Data API](https://developer-specs.company-information.service.gov.uk/) を加工して作成しています。Companies House は、登記の情報の使い方に決まりや条件を付けていません（[Using Companies House data](https://www.gov.uk/guidance/companies-house-data-products#using-companies-house-data)）。使う人が、個人情報保護などの法令を守る必要があります。Companies House が内容を保証・承認するものではありません。
+
+## ライセンス
+
+このリポジトリのコードのライセンスは [MIT](LICENSE.md) です。データには適用されません。データの利用条件は、出典の説明を確認してください。
